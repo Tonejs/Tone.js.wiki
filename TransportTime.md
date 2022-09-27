@@ -5,7 +5,7 @@ This page describes the relationship between the AudioContext time and the Trans
 The AudioContext `currentTime` starts at 0 when the page is loaded and counts up in seconds. To schedule a sine wave to play for the first two seconds after a page loads you could do something like this:
 
 ```javascript
-var sine = new Tone.Oscillator(440, "sine").toMaster();
+var sine = new Tone.Oscillator(440, "sine").toDestination();
 //start the oscillator at 0
 sine.start(0);
 //stop it at 2
