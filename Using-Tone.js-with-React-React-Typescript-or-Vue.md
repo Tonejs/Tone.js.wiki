@@ -15,7 +15,7 @@ const sampler = new Sampler(
       document.querySelector("button").removeAttribute("disabled");
     }
   }
-).toMaster();
+).toDestination();
 
 document.querySelector("button").addEventListener("click", () => {
   sampler.triggerAttack("A2");
@@ -43,7 +43,7 @@ export default class App extends React.Component {
           this.setState({ isLoaded: true });
         }
       }
-    ).toMaster();
+    ).toDestination();
   }
 
   handleClick() {
@@ -84,7 +84,7 @@ export const App = () => {
           setLoaded(true);
         }
       }
-    ).toMaster();
+    ).toDestination();
   }, []);
 
   const handleClick = () => sampler.current.triggerAttack("A1");
@@ -126,7 +126,7 @@ new Vue({
           this.isLoaded = true;
         }
       }
-    ).toMaster();
+    ).toDestination();
   },
   methods: {
     handleClick() {
