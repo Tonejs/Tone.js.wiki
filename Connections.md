@@ -25,8 +25,8 @@ Tone.js gives you a few convenience methods for connecting up nodes.
 Use `chain` to connect a group of nodes in series.
 
 ```
-source.chain(filter, pan, volume, Tone.Master);
-// source->filter->pan->volume->Tone.Master
+source.chain(filter, pan, volume, Tone.Destination);
+// source->filter->pan->volume->Tone.Destination
 ```
 
 #### `fan`
