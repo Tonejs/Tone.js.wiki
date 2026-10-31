@@ -2,7 +2,7 @@
 
 #### Amplitude
 
-Amplitude is the highest value of a wave. 
+Amplitude is the peak value of a wave, measured from its center. 
 
 #### Audio-Rate
 
@@ -28,7 +28,7 @@ A bus is an audio pathway that allows you to move a sound from one part of the m
 
 #### Callback
 
-A callback is a function that is passed as an argument to other code, which is expected to call back (execute) the argument at some convenient time. [[link](http://en.wikipedia.org/wiki/Callback_%28computer_programming%29)]
+A callback is a function that is passed as an argument to other code, which is expected to call back (execute) the argument at some convenient time. [[link](https://en.wikipedia.org/wiki/Callback_%28computer_programming%29)]
 
 #### Compressor
 
@@ -36,11 +36,11 @@ Dynamic range compression or simply compression reduces the volume of loud sound
 
 #### Convolution
 
-Convolution is a process used for simulating the reverberation or effects. It is based on the mathematical convolution operation, and uses a pre-recorded audio sample of the impulse response of the space being modeled. [[link](http://en.wikipedia.org/wiki/Convolution_reverb)]
+Convolution is a process used for simulating the reverberation or effects. It is based on the mathematical convolution operation, and uses a pre-recorded audio sample of the impulse response of the space being modeled. [[link](https://en.wikipedia.org/wiki/Convolution_reverb)]
 
 #### Decibel
 
-A Decibel is a logarithmic ratio between two values. Since we perceive loudness on a logarithmic scale, decibels are a useful quantifier for volume. [[link](http://www.soundonsound.com/sos/1994_articles/feb94/decibels.html)]
+A Decibel is a logarithmic ratio between two values. Since we perceive loudness on a logarithmic scale, decibels are a useful quantifier for volume. [[link](https://www.soundonsound.com/sos/1994_articles/feb94/decibels.html)]
 
 #### Dry/Wet Control
 
@@ -48,7 +48,7 @@ A Decibel is a logarithmic ratio between two values. Since we perceive loudness 
 
 #### Envelope
 
-Temporal control over the loudness and spectral content of a sound. [[link](http://en.wikipedia.org/wiki/Synthesizer#ADSR_envelope)]
+Temporal control over the loudness and spectral content of a sound. [[link](https://en.wikipedia.org/wiki/Synthesizer#ADSR_envelope)]
 
 #### Feedback
 
@@ -56,7 +56,7 @@ Feeding the signal back into itself. For audio effects this is only effective if
 
 #### Filter
 
-Audio Filters amplify or attenuate an incoming signal based on its frequency. Common types are "lowpass" which only let frequencies below the "cutoff" pass through, and highpass which only lets high frequencies pass through. [[link](http://en.wikipedia.org/wiki/Audio_filter)]
+Audio Filters amplify or attenuate an incoming signal based on its frequency. Common types are "lowpass" which only let frequencies below the "cutoff" pass through, and highpass which only lets high frequencies pass through. [[link](https://en.wikipedia.org/wiki/Audio_filter)]
 
 #### Gain
 
@@ -64,15 +64,15 @@ Gain is the ratio between the input and the output value of a signal. Volume and
 
 #### LFO
 
-An Low Frequency Oscillator (LFO) is any oscillator with a frequency of less than 20 or 30hz. These are often used as control signals to modulate synthesis or effects parameters to produce effects such as vibrato, tremolo and phasing. [[link](http://en.wikipedia.org/wiki/Low-frequency_oscillation)]
+An Low Frequency Oscillator (LFO) is any oscillator with a frequency of less than 20 or 30hz. These are often used as control signals to modulate synthesis or effects parameters to produce effects such as vibrato, tremolo and phasing. [[link](https://en.wikipedia.org/wiki/Low-frequency_oscillation)]
 
 #### Mid/Side
 
-Mid/Side processing separates the the 'mid' signal (which comes out of both the left and the right channel) and the 'side' (which only comes out of the the side channels) and effects them separately before being recombined. 
+Mid/Side processing separates the 'mid' signal (what is common to both the left and the right channels) and the 'side' (the difference between the two channels) and processes them separately before being recombined. 
 
 #### Measure
 
-A segment of time corresponding to a specific number of beats (the number of beats is determined by the [time signature](#time-signature). Dividing music into bars provides regular reference points to pinpoint locations within a piece of music.
+A segment of time corresponding to a specific number of beats (the number of beats is determined by the [time signature](#time-signature)). Dividing music into bars provides regular reference points to pinpoint locations within a piece of music.
 
 #### Monophonic
 
@@ -88,7 +88,7 @@ Like an animation tween for audio, a ramp is a smooth interpolation of value ove
 
 #### Sampling Rate
 
-Sampling is the reduction of a continuous analog audio signal to a discrete signal. Typically audio is sampled at over 40,000 times per second as a consequence of the Nyquist Theorem. [[link](http://en.wikipedia.org/wiki/Sampling_%28signal_processing%29#Audio_sampling)]
+Sampling is the reduction of a continuous analog audio signal to a discrete signal. Typically audio is sampled at over 40,000 times per second as a consequence of the Nyquist Theorem. [[link](https://en.wikipedia.org/wiki/Sampling_%28signal_processing%29#Audio_sampling)]
 
 #### Signal
 
@@ -96,7 +96,7 @@ A signal is an [audio-rate](#audio-rate) value which can be used to carry sound 
 
 #### ScriptProcessorNode
 
-The ScriptProcessorNode (now deprecated) was a Web Audio API standard for doing DSP in Javascript. While extremely powerful, the ScriptProcessorNode incurs a large performance and latency penalty. 
+The ScriptProcessorNode (now deprecated) was a Web Audio API standard for doing DSP in Javascript. While extremely powerful, the ScriptProcessorNode incurs a large performance and latency penalty. It has been replaced by the [AudioWorklet](https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet), which runs on the audio thread. 
 
 #### Synthesis
 
@@ -108,4 +108,4 @@ Specifies how many [beats](#beat) are to be contained in each bar.
 
 #### Transport
 
-The transport refers to the controls over play/pause/stop/rewind in a [Digital Audio Workstation](http://en.wikipedia.org/wiki/Digital_audio_workstation). 
+The transport refers to the controls over play/pause/stop/rewind in a [Digital Audio Workstation](https://en.wikipedia.org/wiki/Digital_audio_workstation). 

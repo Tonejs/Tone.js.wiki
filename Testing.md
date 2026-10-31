@@ -1,4 +1,6 @@
-Tone.js has an extensive test suite built on karma, mocha and chai.
+Tone.js has an extensive test suite built on [Web Test Runner](https://modern-web.dev/docs/test-runner/overview/), [Mocha](https://mochajs.org/) and [Chai](https://www.chaijs.com/). Tests run in headless Chrome.
+
+Test files live next to the source files they test and end with `.test.ts`. For example, `Tone/source/Noise.ts` is tested by `Tone/source/Noise.test.ts`. Shared test helpers are in the [`test/helper`](https://github.com/Tonejs/Tone.js/tree/dev/test/helper) directory.
 
 ## Installing
 
@@ -10,28 +12,41 @@ npm install
 
 ## All tests
 
-To run all tests on Chrome and Firefox using Karma Test Runner:
+To compile the TypeScript and run all of the tests:
 
 ```bash
-npm run test
+npm test
+```
+
+## Testing directories
+
+The tests are split into groups which match the directories in [`Tone/`](https://github.com/Tonejs/Tone.js/tree/dev/Tone) (`core`, `component`, `effect`, `event`, `instrument`, `signal`, and `source`). To run a single group:
+
+```bash
+npm test --group=core
+```
+
+(replace `core` with the name of the group you'd like to run)
+
+## Watching
+
+To recompile and rerun tests whenever a file changes:
+
+```bash
+npm run test:watch --group=source
 ```
 
 ## Testing files
 
-To test an individual file with karma: 
+Tests run against the compiled output in `build/esm`, so to run a single test file, compile first and then pass the compiled file to Web Test Runner:
 
 ```bash
-npm run test --file=Oscillator
+npx tsc
+npx web-test-runner --config ./test/web-test-runner.config.js build/esm/Tone/source/Noise.test.js
 ```
 
-(replace `Oscillator` with the name of the test file you'd like to run)
+## Other checks
 
-## Testing directories
-
-To run all tests in a directory run:
-
-```bash
-npm run test --dir=core
-```
-
-(replace `core` with the name of the directory you'd like to run)
+* `npm run test:examples` - typechecks the `@example` snippets in the docs comments (run `npm run docs:json` first)
+* `npm run test:html` - typechecks the scripts in the examples
+* `npm run test:readme` - typechecks the code snippets in the README

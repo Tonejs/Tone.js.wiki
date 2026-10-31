@@ -1,4 +1,4 @@
-Tone.js has a number of pre-built synthesizers.
+Tone.js has a number of pre-built synthesizers, including [Synth](https://tonejs.github.io/docs/latest/classes/Synth.html), [MonoSynth](https://tonejs.github.io/docs/latest/classes/MonoSynth.html), [FMSynth](https://tonejs.github.io/docs/latest/classes/FMSynth.html), [AMSynth](https://tonejs.github.io/docs/latest/classes/AMSynth.html), [DuoSynth](https://tonejs.github.io/docs/latest/classes/DuoSynth.html), [MembraneSynth](https://tonejs.github.io/docs/latest/classes/MembraneSynth.html), [MetalSynth](https://tonejs.github.io/docs/latest/classes/MetalSynth.html), [NoiseSynth](https://tonejs.github.io/docs/latest/classes/NoiseSynth.html) and [PluckSynth](https://tonejs.github.io/docs/latest/classes/PluckSynth.html), as well as the sample-based [Sampler](https://tonejs.github.io/docs/latest/classes/Sampler.html).
 
 ### Methods
 
@@ -36,29 +36,48 @@ synth.triggerRelease(time);
 To schedule an attack and release together, use `triggerAttackRelease`. 
 
 ```javascript
-//trigger "C4" and then 1 second later trigger the release
+// trigger "C4" and then 1 second later trigger the release
 synth.triggerAttackRelease("C4", 1);
+
+// trigger "C4" for an 8th note, starting at `time` with a velocity of 50%
+synth.triggerAttackRelease("C4", "8n", time, 0.5);
 ```
 
 ### Polyphony with Tone.PolySynth
 
-Each of the synthesizers is monophonic, meaning it can only produce a single note at a time. [Tone.PolySynth](https://tonejs.github.io/docs/#PolySynth) will turn any of the synthesizers into a polyphonic synthesizer by producing multiple copies of a synth and then handling the triggering of attacks and releases on those synth voices. Tone.PolySynth is not a synth by itself, but just a vessel for constructing multiple voices of any of the other synthesizer types.  
+Most of the synthesizers are monophonic, meaning they can only produce a single note at a time. [Tone.PolySynth](https://tonejs.github.io/docs/latest/classes/PolySynth.html) will turn any of the synthesizers into a polyphonic synthesizer by producing multiple copies of a synth and then handling the triggering of attacks and releases on those synth voices. Tone.PolySynth is not a synth by itself, but just a vessel for constructing multiple voices of any of the other synthesizer types.  
 
-The name of the synth is fed to the second argument of Tone.PolySynth to turn the monophonic voice into a polyphonic synthesizer like so: 
+Pass the synth class as the first argument of Tone.PolySynth to turn the monophonic voice into a polyphonic synthesizer. The second argument is an optional options object for the voices. With no arguments, it uses Tone.Synth.
 
 ```javascript
-//to make a 4 voice MonoSynth
-var synth = new Tone.PolySynth(4, Tone.MonoSynth);
+// a polyphonic MonoSynth
+const synth = new Tone.PolySynth(Tone.MonoSynth).toDestination();
+// play a chord
+synth.triggerAttackRelease(["C4", "E4", "G4"], "4n");
+```
+
+Voices are created as needed, up to `maxPolyphony` (32 by default). Notes triggered beyond that limit are dropped.
+
+```javascript
+synth.maxPolyphony = 4;
 ```
 
 To set attributes of all the voices, use the `set` method. 
 
 ```javascript
 synth.set({
-	"envelope" : {
-		"attack" : 0.1
-	}
+	envelope: {
+		attack: 0.1,
+	},
 });
 ```
 
-Unlike the rest of the synthesizers, PolySynth's `triggerRelease` method needs to be called with the note you want to release. 
+Unlike the rest of the synthesizers, PolySynth's `triggerRelease` method needs to be called with the note (or notes) you want to release. Use `releaseAll` to release every active voice.
+
+```javascript
+synth.triggerAttack(["C4", "E4"]);
+synth.triggerRelease("C4", "+1");
+synth.releaseAll("+2");
+```
+
+Note that [Sampler](https://tonejs.github.io/docs/latest/classes/Sampler.html) is already polyphonic and doesn't need to be wrapped in a PolySynth.

@@ -1,20 +1,27 @@
 The Web Audio [AudioContext](https://developer.mozilla.org/en-US/docs/Web/API/AudioContext) is the interface which represents the underlying audio-processing graph built from audio modules linked together. 
 
-In Tone.js, the AudioContext is created for you as soon as Tone.js is loaded; it is accessible as [`Tone.context`](https://tonejs.github.io/docs/#Tone.context) from the global Tone object or by accessing `.context` from any Tone.js class instance. 
+In Tone.js, a [Context](https://tonejs.github.io/docs/latest/classes/Context.html) (a wrapper around the native AudioContext) is created for you as soon as Tone.js is loaded. It is accessible with [`Tone.getContext()`](https://tonejs.github.io/docs/latest/functions/getContext.html) or by accessing `.context` from any Tone.js class instance. 
 
 ```javascript
-var filter = new Tone.Filter();
-filter.context; //the shared AudioContext
+const filter = new Tone.Filter();
+filter.context; // the shared Tone.js Context
+filter.context === Tone.getContext(); // true
 ```
 
-All Tone.js classes share the same AudioContext. Nodes created from different AudioContext's cannot be interconnected. 
+All Tone.js classes share the same context by default. Nodes created from different AudioContexts cannot be interconnected. 
+
+The native AudioContext that Tone.js wraps is available as `rawContext`:
+
+```javascript
+Tone.getContext().rawContext; // the native AudioContext
+```
 
 ### Setting your own AudioContext
 
-In some cases, you might need to explicitly set the AudioContext. 
+In some cases, you might need to explicitly set the AudioContext. [`Tone.setContext`](https://tonejs.github.io/docs/latest/functions/setContext.html) accepts either a native AudioContext or a `Tone.Context`.
 
 ```javascript
-//set another audio context
+// set another audio context
 Tone.setContext(audioContext);
 ```
 
@@ -24,9 +31,17 @@ You should set the context before creating any nodes since nodes created before 
 
 Tone.js plays nice with most other Web Audio libraries. 
 
-If the library creates its own instance of the AudioContext, just set Tone's to that one using `Tone.setContext`. If you can pass in an AudioContext to the class constructor, use Tone.context. 
+If the library creates its own instance of the AudioContext, just set Tone's to that one using `Tone.setContext`. If you can pass an AudioContext to the library, give it Tone's native context with `rawContext`. 
 
 ```javascript
-//using Tone.js with Tuna.js
-var tuna = new Tuna(Tone.context);
+// using Tone.js with Tuna.js
+const tuna = new Tuna(Tone.getContext().rawContext);
+```
+
+Native Web Audio nodes can be connected to and from Tone.js nodes using `Tone.connect`:
+
+```javascript
+const nativeGain = Tone.getContext().rawContext.createGain();
+const synth = new Tone.Synth();
+Tone.connect(synth, nativeGain);
 ```

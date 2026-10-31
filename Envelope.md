@@ -1,8 +1,8 @@
-Tone has multiple types of envelopes for different purposes. Each of the envelopes implements an [ADSR](http://en.wikipedia.org/wiki/Synthesizer#ADSR_envelope) and all of the timings use tempo-relative Tone.Time stay synchronized with the tempo even as the bpm changes. 
+Tone has multiple types of envelopes for different purposes. Each of the envelopes implements an [ADSR](https://en.wikipedia.org/wiki/Envelope_(music)#ADSR). The `attack`, `decay` and `release` times accept any [Time](Time) value, so they can be expressed in seconds or in tempo-relative values like `"8n"` (which are evaluated against the Transport's bpm when the envelope is triggered). 
 
 ### Envelope Phases
 
-![ADSR](http://upload.wikimedia.org/wikipedia/commons/e/ea/ADSR_parameter.svg)
+![ADSR](https://upload.wikimedia.org/wikipedia/commons/e/ea/ADSR_parameter.svg)
 
 #### Attack
 The `attack` portion of the envelope makes the output signal transition from 0 (min) to 1 (max) over the duration of the attack time.
@@ -24,22 +24,49 @@ Play with the parameters of an AmplitudeEnvelope to hear how each of the phases 
 
 ### Envelope Types
 
-#### [Tone.Envelope](https://tonejs.github.io/docs/#Envelope)
+#### [Tone.Envelope](https://tonejs.github.io/docs/latest/classes/Envelope.html)
 
-The basic envelope type just outputs a signal in the range of 0-1. This node has only an output and no input. 
+The basic envelope type just outputs a signal in the range of 0-1. This node has only an output and no input, so it's typically connected to a parameter to control it. 
 
 `triggerAttack` starts the attack/decay portion of the envelope ending at the sustain value. An optional velocity argument will scale the output value at that number. 
 
-#### [Tone.AmplitudeEnvelope](https://tonejs.github.io/docs/#AmplitudeEnvelope)
+```javascript
+const env = new Tone.Envelope({
+	attack: 0.1,
+	decay: 0.2,
+	sustain: 0.5,
+	release: 0.8,
+});
+// trigger the attack now with a velocity of 0.8
+env.triggerAttack(Tone.now(), 0.8);
+// trigger the release one second later
+env.triggerRelease("+1");
+```
 
-An amplitude envelope is just a Tone.Envelope connect to a GainNode so that audio passed into the input of the envelope will be scaled by the Tone.Envelope.  
+#### [Tone.AmplitudeEnvelope](https://tonejs.github.io/docs/latest/classes/AmplitudeEnvelope.html)
 
-#### [Tone.ScaledEnvelope](https://tonejs.github.io/docs/#ScaledEnvelope)
+An amplitude envelope is just a Tone.Envelope connected to a GainNode so that audio passed into the input of the envelope will be scaled by the Tone.Envelope.  
 
-Tone.ScaledEnvelope has a range which starts at `min` and ramps to `max`. The `min` value can be larger than the `max`, it just represents what value the envelope starts at and ramps to. 
+```javascript
+const ampEnv = new Tone.AmplitudeEnvelope().toDestination();
+const osc = new Tone.Oscillator().connect(ampEnv).start();
+ampEnv.triggerAttackRelease("8n");
+```
+
+#### [Tone.FrequencyEnvelope](https://tonejs.github.io/docs/latest/classes/FrequencyEnvelope.html)
+
+Tone.FrequencyEnvelope ramps from `baseFrequency` up by a number of `octaves` and back. It's useful for sweeping a filter's cutoff frequency, and it's what [Tone.MonoSynth](https://tonejs.github.io/docs/latest/classes/MonoSynth.html) uses for its `filterEnvelope`.
+
+```javascript
+const freqEnv = new Tone.FrequencyEnvelope({
+	baseFrequency: "C2",
+	octaves: 4,
+});
+freqEnv.connect(filter.frequency);
+```
 
 # Curves
 
-The curve of the attack and release can be controlled by `attackCurve` and `releaseCurve`. These either take a string like "linear", "exponential", "sine", or an array of values to be used as the curve. Below are the curve names and their shapes. 
+The curve of the attack and release can be controlled by `attackCurve` and `releaseCurve`. These either take a string (`"linear"`, `"exponential"`, `"sine"`, `"cosine"`, `"bounce"`, `"ripple"`, or `"step"`), or an array of values to be used as the curve. The `decayCurve` can be either `"linear"` or `"exponential"`. Below are the curve names and their shapes. 
 
 ![curves](https://docs.google.com/drawings/d/1Lrz75eaAaLcS0SpgYih7cDS9GDiJlhRfStIxXfx8qj0/pub?w=642&h=1579)

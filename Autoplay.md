@@ -13,20 +13,20 @@ document.querySelector('button').addEventListener('click', async () => {
 
 ## Problem
 
-Pretty much all browsers won't play any sound on page load anymore. This is known as _autoplay_. There's a little more background [here](https://developers.google.com/web/updates/2017/09/autoplay-policy-changes). Basically the AudioContext (which is responsible for rendering audio in the Web Audio API), starts out as `"suspended"`. 
+Pretty much all browsers won't play any sound on page load anymore. This is known as _autoplay_. There's a little more background [here](https://developer.chrome.com/blog/autoplay/). Basically the AudioContext (which is responsible for rendering audio in the Web Audio API), starts out as `"suspended"`. 
 
-You can check verify this for your page:
+You can verify this for your page:
 
 ```javascript
 // before a user gesture
-Tone.context.state === "suspended"
+Tone.getContext().state === "suspended"
 ```
 
 Only after a user gesture in which the user creates a sound or invokes `Tone.start()` will the AudioContext change its state to `"running"`. 
 
 ```javascript
 // after Tone.start() is invoked from a user gesture
-Tone.context.state === "running"
+Tone.getContext().state === "running"
 ```
 
 The way that autoplay is handled can be pretty inconsistent and what counts as a user gesture might be different for different platforms or situations. The most reliable solution is to invoke `Tone.start()` after a button click.

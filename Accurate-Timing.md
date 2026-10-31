@@ -1,17 +1,17 @@
-Tone.js uses the Web Audio API for sample-accurate scheduling. If you are experience loose timing, double check that you are passing in the scheduled time the Transport provides into the event that you are scheduling: 
+Tone.js uses the Web Audio API for sample-accurate scheduling. If you are experiencing loose timing, double check that you are passing the scheduled time the Transport provides into the event that you are scheduling:
 
 
 #### INCORRECT:
 
 ```js
-Transport.schedule(() => {
+Tone.getTransport().schedule(() => {
   player.start();
 }, 0);
 ```
 
 #### CORRECT:
 ```js
-Transport.schedule((time) => {
+Tone.getTransport().schedule((time) => {
   player.start(time);
 }, 0);
 ```
@@ -24,14 +24,14 @@ This is similarly true for all of the event classes like Part, Sequence, Loop, P
 #### INCORRECT:
 
 ```js
-new Part((time, event) => {
+new Tone.Part((time, event) => {
   synth.triggerAttackRelease(event.note, event.duration);
 }, events);
 ```
 
 #### CORRECT:
 ```js
-new Part((time, event) => {
+new Tone.Part((time, event) => {
   synth.triggerAttackRelease(event.note, event.duration, time);
 }, events);
 ```
