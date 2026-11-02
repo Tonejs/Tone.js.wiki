@@ -19,7 +19,7 @@
 * [Understanding Envelopes](Envelope)
 * [Time](Time)
 * [TransportTime](TransportTime)
-* [Using Tone.js With React or Vue](Using-Tone.js-with-React-React-Typescript-or-Vue)
+* [Using Tone.js With React or Vue](Using-Tone.js-with-React-or-Vue)
 
 ##### Dev
 * [Contributing](Contributing)
